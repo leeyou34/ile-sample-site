@@ -12,6 +12,9 @@
 <meta property="og:site_name" content="ILE 아이비리그 영어">
 <meta property="og:description" content="원서를 함께 읽고, 토론하고, 자기 글로 씁니다.">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://leeyou34.github.io/ile-sample-site/assets/img/entrance.jpg">
+<meta property="og:image:width" content="700">
+<meta property="og:image:height" content="525">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14201A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314201A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%23A8865A%27 font-family=%27serif%27%3EI%3C/text%3E%3C/svg%3E">
@@ -233,6 +236,22 @@ img{max-width:100%}
 
 /* 0.995 (영토미 0.99 감수) */
 @media(min-width:820px){#space>.wrap.split{gap:28px;column-gap:28px}.sec>.wrap.strip2{gap:28px}}
+
+/* 0.997: 481~819px에서도 2-up을 1열로(위쪽 1열과 맞춤) */
+@media(max-width:819px){.sec>.wrap.strip2{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* 0.997b (Young Tommy, 2026-12-06) 481~819px 마무리: 방식 사진 비율 + 실내 사진 3장 톤 통일 */
+/* 1) 481~819: #method 사진이 4:5 세로 칸이라 가로 원본(4:3)의 좌우 40%가 잘리고
+      768px에서 728×910px(화면 높이)로 커졌다 → 태블릿 구간은 원본 비율(4:3)로 728×546px */
+@media(min-width:481px) and (max-width:819px){
+  #method .photo.r34{aspect-ratio:4/3}
+  .cap figcaption,.reveal-fig figcaption{font-size:13px}
+}
+/* 2) #space 실내 사진 3장 톤 통일 — 형광등 흰색을 아이보리로, 노란 쿠션·램프 번짐 억제
+      (렌더 크롭의 밝은 면: 217/210/194 · 220/217/213 · 192/185/162 → 215/208/194 · 216/209/198 · 206/197/172) */
+#space .photo.r32 img{filter:saturate(.88) contrast(.95) sepia(.04)}
+#space .strip2 figure:nth-of-type(1) img{filter:brightness(1.10) contrast(.94) sepia(.05)}
+#space .strip2 figure:nth-of-type(2) img{filter:brightness(.93) saturate(.94) sepia(.16)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ILE 아이비리그 영어","alternateName":["아이엘 아이비리그 영어"],"areaServed":["분당","정자동","성남시"],"address":{"@type":"PostalAddress","addressLocality":"성남시 분당구 정자동","addressCountry":"KR"}}</script>
 </head>
@@ -366,8 +385,8 @@ img{max-width:100%}
 </footer>
 <script>/* 연락처: 전화·주소는 네이버 지도 등록 정보(토마스 제공 12/5 10:09). 카카오 채널은 목업(실제 주소는 연동 때 교체). 법정 명칭·번호는 시안용 임의 값(sample:true, 공개 전 신고증 값으로 교체하고 sample을 지웁니다). 운영 시간은 확정 전이라 비워 둡니다. */
 window.SITE={
-  legal:{name:'ILE 아이비리그 영어',reg:'제 2026-1204호',subjects:'',fee:'',etc:'',sample:true},
-  contact:{kakao:'https://pf.kakao.com/_ile',phone:'0507-1362-7366',hours:'',address:'경기 성남시 분당구 정자일로 121 더샵스타파크 E동 2층 4-1호'},
+  legal:{name:'ILE 아이비리그 영어',reg:'',subjects:'',fee:'',etc:'',sample:false},
+  contact:{kakao:'',phone:'0507-1362-7366',hours:'',address:'경기 성남시 분당구 정자일로 121 더샵스타파크 E동 2층 4-1호'},
   formEndpoint:''
 };
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
