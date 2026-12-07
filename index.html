@@ -405,7 +405,7 @@ var f=document.getElementById('consult-form'),m=document.getElementById('form-ms
 f.addEventListener('submit',function(e){e.preventDefault();var ok=true;
 f.querySelectorAll('[required]').forEach(function(el){if(el.type==='checkbox'?!el.checked:!el.value.trim())ok=false});
 if(!ok){m.textContent='모든 칸을 적고 동의에 체크해 주세요.';return}
-var url=S.formEndpoint;if(!url){m.textContent=(C.phone||C.kakao)?'지금은 신청 양식을 받을 수 없습니다. 아래 전화나 카카오톡으로 문의해 주세요.':'지금은 신청을 받을 수 없습니다. 잠시 뒤에 다시 시도해 주세요.';return}
+var url=S.formEndpoint;if(!url){var how=(C.phone&&C.kakao)?'아래 전화나 카카오톡으로':(C.phone?'아래 전화로':(C.kakao?'아래 카카오톡으로':''));m.textContent=how?('지금은 신청 양식을 받을 수 없습니다. '+how+' 문의해 주세요.'):'지금은 신청을 받을 수 없습니다. 잠시 뒤에 다시 시도해 주세요.';return}
 fetch(url,{method:'POST',body:new FormData(f)}).then(function(r){if(r.ok){m.textContent='신청이 접수되었습니다. 원장님이 확인한 뒤 연락드립니다.';f.reset()}else{m.textContent='전송하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.'}}).catch(function(){m.textContent='전송하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.'});});})();
 </script>
 </body></html>
