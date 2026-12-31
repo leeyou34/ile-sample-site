@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self' blob:; img-src 'self' blob: data:; font-src blob:; style-src 'self' blob: 'unsafe-inline'; frame-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>ILE 원장실과 홈페이지 · 체험판</title>
+<meta name="description" content="ILE 아이비리그 영어 · 홈페이지 편집과 고전 토론 체험">
+<link rel="icon" href="ile.svg">
+<link rel="stylesheet" href="room.css">
+<script defer src="edition.js"></script>
+<script defer src="store.js"></script>
+<script defer src="room.js"></script>
+</head>
+<body>
+<section id="welcome" aria-live="polite">
+  <article>
+    <b>ILE</b>
+    <svg width="68" height="44" viewBox="0 0 68 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <path d="M34 14Q23 5 7 7v27q15-3 27 5 12-8 27-5V7q-16-2-27 7v25M7 12l-5 1v26q15-4 32 2 17-6 32-2V13l-5-1M27 3l2 4m5-7v6m7-3-2 4"/>
+    </svg>
+    <h1 id="msg">원장실과 홈페이지를 열고 있어요</h1>
+    <p id="detail">글과 사진을 준비하고 있습니다.</p>
+    <progress aria-label="화면 준비" id="progress" max="100" value="3"></progress>
+    <button id="retry" hidden>다시 열기</button>
+    <noscript>자바스크립트를 사용할 수 있는 브라우저에서 열어 주세요.</noscript>
+  </article>
+</section>
+<header hidden id="bar">
+  <div class="left"><span class="badge">체험판</span><span id="storage">편집한 내용은 이 브라우저에만 저장됩니다</span></div>
+  <nav aria-label="체험 화면">
+    <button aria-controls="editor" aria-pressed="true" id="edit"><svg viewBox="0 0 24 24"><path d="M15 5l4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg>원장실</button>
+    <button aria-controls="visitor" aria-pressed="false" id="visit"><svg viewBox="0 0 24 24"><path d="M2 4h20v13H2ZM12 17v4m-5 0h10"/></svg>홈페이지</button>
+  </nav>
+  <div class="right">
+    <a id="detach" href="#" rel="noopener noreferrer" target="_blank" title="홈페이지를 새 탭에서 열기"><span>홈페이지 </span>새 탭<svg viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15M9 6H4v14h14v-5"/></svg></a>
+    <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2Q12 12 12 14m0 3h.01"/></svg>사용법</button>
+  </div>
+</header>
+<main hidden id="room">
+  <iframe id="editor" name="editor" title="원장실 편집 화면"></iframe>
+  <iframe id="visitor" name="visitor" title="반영된 홈페이지" class="behind" inert></iframe>
+</main>
+<dialog aria-labelledby="guideTitle" id="guide">
+  <form method="dialog"><button class="close" aria-label="닫기" autofocus>×</button></form>
+  <small>ILE &nbsp; / &nbsp; 홈페이지 체험</small>
+  <h2 id="guideTitle">원장님, 이렇게 시작해 보세요.</h2>
+  <ol>
+    <li><b>사진과 글을 바꿔 보세요.</b><p>원장실의 ‘첫 화면’에서 문구를 고치고 ‘보관 사진’을 골라 보세요. 미리보기에서 PC와 모바일 화면을 확인할 수 있습니다.</p></li>
+    <li><b>서재에 책 한 권을 더해 보세요.</b><p>‘원장님의 서재’에서 ‘작품 추가’를 누르고 《1984》 예시로 시작해 보세요. 원문부터 토론 질문과 복습 노트까지 직접 고칠 수 있습니다.</p></li>
+    <li><b>방문자가 보는 모습을 확인하세요.</b><p>‘초안 저장’은 편집 중인 내용만 저장합니다. ‘홈페이지 반영’에서 ‘지금 반영’을 누른 뒤 위쪽 ‘홈페이지’에서 확인하세요.</p></li>
+  </ol>
+  <p class="tip">이 링크를 받은 분은 각자의 브라우저에서 체험합니다. 사진과 수정 내용은 다른 사람에게 전송되지 않으며 브라우저 데이터를 지우면 사라집니다. 처음으로 되돌리려면 ‘반영 기록’에서 ‘처음 시안’을 불러와 다시 반영하세요.</p>
+  <button id="begin">원장실로 가기</button>
+</dialog>
+</body></html>
